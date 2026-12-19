@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ Happy Birthday Surprise! ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #ff758c, #ff7eb3, #fad0c4, #a18cd1, #fbc2eb);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .font-love { font-family: 'Pacifico', cursive; }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 25px 65px rgba(136, 14, 79, 0.28), inset 0 0 20px rgba(255, 255, 255, 0.3);
+    }
+
+    .step { display: none; }
+    .step.active {
+      display: block;
+      animation: popIn 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Floating Background Elements */
+    .float-bg {
+      position: fixed;
+      bottom: -50px;
+      pointer-events: none;
+      z-index: 1;
+      animation: rise linear forwards;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 0.9; }
+      100% { transform: translateY(-115vh) rotate(360deg) scale(1.3); opacity: 0; }
+    }
+
+    /* Mini-Game Pop Text & Shake */
+    .pop-score {
+      position: absolute;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(219, 39, 119, 0.8);
+      pointer-events: none;
+      animation: floatUpFade 0.7s ease-out forwards;
+    }
+    @keyframes floatUpFade {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-35px) scale(1.4); }
+    }
+
+    .shake { animation: shake 0.4s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    /* 3D Ribboned Gift Box */
+    .gift-wrapper {
+      position: relative;
+      width: 150px;
+      height: 130px;
+      margin: 20px auto 0;
+      cursor: pointer;
+      animation: bounceGift 1.6s infinite ease-in-out;
+    }
+    .gift-box {
+      width: 150px;
+      height: 110px;
+      position: absolute;
+      bottom: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff2a85, #d90452);
+      box-shadow: 0 18px 35px rgba(217, 4, 82, 0.45);
+      overflow: hidden;
+    }
+    .gift-box::before {
+      content: '';
+      position: absolute;
+      width: 26px;
+      height: 100%;
+      left: 62px;
+      background: #ffe066;
+    }
+    .gift-box::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 24px;
+      top: 43px;
+      left: 0;
+      background: #ffe066;
+    }
+    .gift-lid {
+      width: 168px;
+      height: 34px;
+      position: absolute;
+      top: -6px;
+      left: -9px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff5c9d, #ff1e6e);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+    }
+    .gift-lid::before {
+      content: '🎀';
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 32px;
+    }
+    .gift-wrapper.open { animation: none; }
+    .gift-wrapper.open .gift-lid {
+      transform: rotate(-28deg) translate(-38px, -55px);
+    }
+    @keyframes bounceGift {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-12px) scale(1.03); }
+    }
+
+    /* CSS Layered Cake & Candle */
+    .cake-container {
+      position: relative;
+      width: 200px;
+      height: 150px;
+      margin: 10px auto 20px;
+    }
+    .cake-base {
+      position: absolute;
+      bottom: 0;
+      width: 200px;
+      height: 80px;
+      border-radius: 16px 16px 24px 24px;
+      background: linear-gradient(180deg, #ff85a1, #ff477e);
+      box-shadow: 0 15px 30px rgba(255, 71, 126, 0.35);
+    }
+    .cake-frosting {
+      position: absolute;
+      bottom: 62px;
+      width: 200px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff8f0;
+      box-shadow: 0 4px 0 #ffd6e0;
+    }
+    .candle {
+      position: absolute;
+      bottom: 78px;
+      left: 91px;
+      width: 18px;
+      height: 46px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 6px, #ff4d94 6px, #ff4d94 12px);
+    }
+    .flame {
+      position: absolute;
+      bottom: 128px;
+      left: 90px;
+      width: 20px;
+      height: 30px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle, #fff7a1 20%, #ffb703 65%, #fb8500 100%);
+      box-shadow: 0 0 22px #ffb703, 0 0 40px #fb8500;
+      animation: flicker 0.2s infinite alternate;
+      cursor: pointer;
+    }
+    @keyframes flicker {
+      from { transform: scale(1) rotate(-3deg); }
+      to { transform: scale(1.12) rotate(3deg); }
+    }
+    .smoke {
+      position: absolute;
+      bottom: 130px;
+      left: 92px;
+      font-size: 24px;
+      opacity: 0;
+      animation: smokeRise 1.5s ease-out forwards;
+    }
+    @keyframes smokeRise {
+      0% { opacity: 0.9; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-45px) scale(1.6); }
+    }
+
+    /* Fireworks Canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center px-4 py-8 text-gray-900 relative">
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Sound Toggle Button -->
+  <button id="soundToggle" onclick="toggleSound()" class="fixed top-4 right-4 z-50 glass px-4 py-2 rounded-full text-sm font-semibold shadow hover:scale-105 transition">
+    🔊 Sound: ON
+  </button>
+
+  <main id="cardContainer" class="relative z-10 w-full max-w-2xl">
+    <div class="glass rounded-[2rem] p-6 sm:p-10 text-center min-h-[520px] flex items-center justify-center">
+      
+      <!-- STEP 0: Intro -->
+      <section class="step active w-full" data-step="0">
+        <span class="inline-block bg-white/60 text-pink-700 text-xs font-bold uppercase tracking-[0.25em] px-4 py-1.5 rounded-full mb-4 shadow-sm">
+          ✨ Special Gift For You ✨
+        </span>
+        <h1 class="font-love text-5xl sm:text-7xl text-pink-950 drop-shadow-sm mb-4">
+          Happy Birthday Anannyaaa!
+        </h1>
+        <p class="max-w-md mx-auto mb-8 text-base sm:text-lg text-gray-800 font-medium">
+          Today isn’t just another day on the calendar. Ready to unlock your birthday surprise?
+        </p>
+        <button onclick="playChime(523.25); goToStep(1)" class="bg-gradient-to-r from-pink-600 to-rose-500 text-white px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:scale-105 active:scale-95 transition">
+          Open Your Surprise 🚀
+        </button>
+      </section>
+
+      <!-- STEP 1: Mini-Game -->
+      <section class="step w-full" data-step="1">
+        <h2 class="font-love text-4xl sm:text-5xl text-pink-950 mb-2">Chalo Chota Sa Game Khele!</h2>
+        <p class="text-sm sm:text-base text-gray-800 mb-3">Saare Hearts Ko Pkdo babyyy</p>
+        
+        <!-- Progress Bar -->
+        <div class="w-full max-w-xs mx-auto bg-white/40 h-3 rounded-full overflow-hidden mb-4 border border-white/60">
+          <div id="progressBar" class="bg-gradient-to-r from-pink-500 to-rose-600 h-full w-0 transition-all duration-300"></div>
+        </div>
+
+        <div id="arena" class="relative h-64 sm:h-72 rounded-2xl bg-white/25 border border-white/50 overflow-hidden shadow-inner">
+          <button id="targetHeart" type="button" class="absolute text-5xl select-none transition-all duration-200 hover:scale-125 active:scale-90 cursor-pointer">
+            💖
+          </button>
+          <div class="absolute left-3 top-3 bg-white/60 px-3 py-1 rounded-full text-xs font-bold text-pink-900">
+            Caught: <span id="score">0</span> / 5
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: Interactive Gift Box -->
+      <section class="step w-full" data-step="2">
+        <h2 class="font-love text-4xl sm:text-5xl text-pink-950 mb-2">A Gift For You</h2>
+        <p class="text-sm sm:text-base text-gray-800 mb-6">Tap the gift box to pop the lid!</p>
+        
+        <div id="giftWrapper" class="gift-wrapper" onclick="openGift()">
+          <div class="gift-lid"></div>
+          <div class="gift-box"></div>
+        </div>
+
+        <div id="giftReveal" class="hidden mt-8 animate-fade-in">
+          <p class="text-lg sm:text-xl font-bold text-pink-950 max-w-md mx-auto">
+            "Packed inside: endless laughter, big wins, and a year brighter than ever  I love youuuu sooo much meri jaaan!" 🌟
+          </p>
+          <button onclick="playChime(659.25); goToStep(3)" class="mt-6 bg-white text-pink-600 px-7 py-3 rounded-full font-bold shadow-lg hover:scale-105 transition">
+            Bring Out The Cake 🎂
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3: Cake & Candle -->
+      <section class="step w-full" data-step="3">
+        <h2 class="font-love text-4xl sm:text-5xl text-pink-950 mb-2">Make A Wish!</h2>
+        <p class="text-sm sm:text-base text-gray-800 mb-4">Close your eyes, make a wish, and blow out the candle</p>
+        
+        <div class="cake-container">
+          <div id="flame" class="flame" onclick="blowCandle()" title="Click to blow out!"></div>
+          <div id="smokeSpot"></div>
+          <div class="candle"></div>
+          <div class="cake-frosting"></div>
+          <div class="cake-base flex items-center justify-center pt-3">
+            <span class="font-love text-white text-xl tracking-wide">Happy Birthday My Loveeee!</span>
+          </div>
+        </div>
+
+        <button id="blowBtn" onclick="blowCandle()" class="bg-gradient-to-r from-amber-500 to-pink-600 text-white px-8 py-3.5 rounded-full font-bold shadow-lg hover:scale-105 active:scale-95 transition">
+          Blow Candle 🌬️
+        </button>
+      </section>
+
+      <!-- STEP 4: Final Celebration -->
+      <section class="step w-full" data-step="4">
+        <p class="uppercase tracking-[0.25em] text-xs font-bold text-pink-800 mb-2">🎉  Yayyyyyy Celebration Time 🎉</p>
+        <h2 class="font-love text-4xl sm:text-6xl text-pink-950 mb-5">Happy Birthday My Babyyyy🍰🥹♥️💞😘!</h2>
+        
+        <div class="max-w-lg mx-auto bg-white/40 rounded-2xl p-6 border border-white/60 text-left shadow-sm mb-7">
+          <p id="typewriterText" class="text-base sm:text-lg leading-relaxed text-gray-900 font-medium min-h-[110px]"></p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="launchFireworks(); playFanfare()" class="bg-pink-600 text-white px-6 py-3 rounded-full font-bold shadow-lg hover:bg-pink-700 hover:scale-105 transition">
+            More Fireworks 🎆
+          </button>
+          <button onclick="restartCard()" class="bg-white text-pink-600 px-6 py-3 rounded-full font-bold shadow-lg hover:scale-105 transition">
+            Replay Magic 🔄
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // --- Audio Synthesizer (No external files needed) ---
+    let soundEnabled = true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx;
+
+    function initAudio() {
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundToggle').textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+    }
+
+    function playChime(freq = 523.25, duration = 0.25) {
+      if (!soundEnabled) return;
+      initAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function playFanfare() {
+      if (!soundEnabled) return;
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((n, idx) => {
+        setTimeout(() => playChime(n, 0.35), idx * 120);
+      });
+    }
+
+    // --- Step Navigation ---
+    const steps = document.querySelectorAll('.step');
+    const finalMessage = "Happy birthday meri jaan! 🎂✨ New year  ka sabse khoobsurat gift toh mere liye aap  ho 🥰❤️—par aaj apka din hai, toh bas apni pyari si smile hamesha banaye rakhna 😊💖aur hmesha aise hi hasti rehna 🥰—ab bas apni drama queen quota thoda kam 🙈 aur smile quota full rakhna 😊💖, warna agle 6 January tak main hi surrender kar dunga! 🏳️😂! ❤️✨";
+    let typingTimer;
+
+    function goToStep(index) {
+      steps.forEach((s, i) => s.classList.toggle('active', i === index));
+      if (index === 1) {
+        score = 0;
+        updateScoreUI();
+        moveHeart();
+      }
+      if (index === 4) {
+        playFanfare();
+        launchFireworks();
+        startTypewriter(finalMessage);
+      }
+    }
+
+    // --- Step 1: Heart Mini-Game ---
+    const arena = document.getElementById('arena');
+    const targetHeart = document.getElementById('targetHeart');
+    const scoreEl = document.getElementById('score');
+    const progressBar = document.getElementById('progressBar');
+    let score = 0;
+
+    function updateScoreUI() {
+      scoreEl.textContent = String(score);
+      progressBar.style.width = `${(score / 5) * 100}%`;
+    }
+
+    function moveHeart() {
+      const maxX = Math.max(10, arena.clientWidth - 65);
+      const maxY = Math.max(10, arena.clientHeight - 65);
+      targetHeart.style.left = `${Math.random() * maxX}px`;
+      targetHeart.style.top = `${Math.random() * maxY}px`;
+    }
+
+    targetHeart.addEventListener('click', (e) => {
+      score++;
+      updateScoreUI();
+      playChime(440 + score * 90, 0.2);
+
+      // Floating +1 visual
+      const pop = document.createElement('span');
+      pop.className = 'pop-score';
+      pop.textContent = '+1 💖';
+      pop.style.left = targetHeart.style.left;
+      pop.style.top = targetHeart.style.top;
+      arena.appendChild(pop);
+      setTimeout(() => pop.remove(), 700);
+
+      // Subtle card shake
+      const card = document.getElementById('cardContainer');
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+
+      if (score >= 5) {
+        setTimeout(() => goToStep(2), 450);
+      } else {
+        moveHeart();
+      }
+    });
+
+    // --- Step 2: Gift Box ---
+    let giftOpened = false;
+    function openGift() {
+      if (giftOpened) return;
+      giftOpened = true;
+      playFanfare();
+      document.getElementById('giftWrapper').classList.add('open');
+      document.getElementById('giftReveal').classList.remove('hidden');
+      spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 45);
+    }
+
+    // --- Step 3: Blow Candle ---
+    let candleBlown = false;
+    function blowCandle() {
+      if (candleBlown) return;
+      candleBlown = true;
+      playChime(320, 0.5);
+      document.getElementById('flame').style.display = 'none';
+      document.getElementById('blowBtn').disabled = true;
+      document.getElementById('blowBtn').textContent = 'Wish Made! ✨';
+
+      const smoke = document.createElement('div');
+      smoke.className = 'smoke';
+      smoke.textContent = '💨';
+      document.getElementById('smokeSpot').appendChild(smoke);
+
+      setTimeout(() => goToStep(4), 1100);
+    }
+
+    // --- Step 4: Typewriter Effect ---
+    function startTypewriter(text) {
+      clearInterval(typingTimer);
+      const target = document.getElementById('typewriterText');
+      target.textContent = '';
+      let i = 0;
+      typingTimer = setInterval(() => {
+        target.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(typingTimer);
+      }, 28);
+    }
+
+    function restartCard() {
+      giftOpened = false;
+      candleBlown = false;
+      document.getElementById('giftWrapper').classList.remove('open');
+      document.getElementById('giftReveal').classList.add('hidden');
+      document.getElementById('flame').style.display = 'block';
+      document.getElementById('blowBtn').disabled = false;
+      document.getElementById('blowBtn').textContent = 'Blow Candle 🌬️';
+      document.getElementById('smokeSpot').innerHTML = '';
+      goToStep(0);
+    }
+
+    // --- Ambient Floating Hearts & Sparkles ---
+    setInterval(() => {
+      const el = document.createElement('div');
+      el.className = 'float-bg';
+      const icons = ['💖', '✨', '🎈', '🌸', '💫'];
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = `${Math.random() * 100}vw`;
+      el.style.fontSize = `${16 + Math.random() * 20}px`;
+      el.style.animationDuration = `${5 + Math.random() * 4}s`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 9200);
+    }, 450);
+
+    // --- Canvas Fireworks & Particle Engine ---
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function spawnBurst(x, y, count = 50) {
+      const colors = ['#ff2a85', '#ffbe0b', '#fb5607', '#8338ec', '#3a86ff', '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+        const speed = 2 + Math.random() * 6;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: 3 + Math.random() * 3
+        });
+      }
+    }
+
+    function launchFireworks() {
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const x = window.innerWidth * (0.2 + Math.random() * 0.6);
+          const y = window.innerHeight * (0.15 + Math.random() * 0.4);
+          spawnBurst(x, y, 55);
+        }, i * 350);
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08; // gravity
+        p.alpha -= 0.015;
+        if (p.alpha <= 0) {
+          particles.splice(index, 1);
+        } else {
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>
